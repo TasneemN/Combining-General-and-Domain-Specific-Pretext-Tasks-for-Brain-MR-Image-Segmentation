@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+wandb/
+runs/
+checkpoints/
+test_results/
+test_resultsoutofDomain/
+*.pth
+*.pt
+*.ckpt
+*.nii
+*.nii.gz
+*.npy
+*.npz
