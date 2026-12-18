@@ -138,5 +138,5 @@ multitask run saves `best_model.pth`; the other pretext runs save
 
 ## Acknowledgements
 
-This work was supported by NSERC, the Canada Research Chairs program and the
+This work was supported by the Canada Research Chairs program and the
 Digital Research Alliance of Canada.
