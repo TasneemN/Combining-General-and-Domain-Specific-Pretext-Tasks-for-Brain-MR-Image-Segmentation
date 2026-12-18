@@ -81,7 +81,7 @@ Every task folder also contains `main.py`, `train.py`, `testfunction.py`,
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/). `uv.lock` pins the exact versions used (e.g. torch 2.10.0, MONAI 1.5.2, wandb 0.25.0).
 
 ```bash
-git clone https://github.com/TasneemN/Investigating-Self-Supervised-Representation-Transfer-for-Fazekas-Score-Prediction.git
+git clone https://github.com/TasneemN/Combining-General-and-Domain-Specific-Pretext-Tasks-for-Brain-MR-Image-Segmentation.git
 cd Investigating-Self-Supervised-Representation-Transfer-for-Fazekas-Score-Prediction
 uv sync --locked        # creates .venv from uv.lock
 ```
