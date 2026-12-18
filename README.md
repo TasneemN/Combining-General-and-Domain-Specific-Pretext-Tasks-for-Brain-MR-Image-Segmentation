@@ -76,12 +76,17 @@ Every task folder also contains `main.py`, `train.py`, `testfunction.py`,
 `load_data.py`, `transforms.py` and a `README.md`. Pretext folders also hold
 `loss.py`.
 
-## Setup
+## Setup (uv)
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/). `uv.lock` pins the exact versions used (e.g. torch 2.10.0, MONAI 1.5.2, wandb 0.25.0).
 
 ```bash
-uv sync
+git clone https://github.com/TasneemN/Investigating-Self-Supervised-Representation-Transfer-for-Fazekas-Score-Prediction.git
+cd Investigating-Self-Supervised-Representation-Transfer-for-Fazekas-Score-Prediction
+uv sync --locked        # creates .venv from uv.lock
 ```
 
+All commands below are run with `uv run python ...`, so they use this environment.
 ## Usage
 
 ```bash
