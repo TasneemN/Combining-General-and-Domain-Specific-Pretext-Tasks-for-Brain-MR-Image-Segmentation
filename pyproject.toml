@@ -1,0 +1,23 @@
+[project]
+name = "combining-pretext-tasks-brain-mr-segmentation"
+version = "0.1.0"
+description = "Combining general and domain-specific pretext tasks for brain MR image segmentation (SwinUNETR, MONAI)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "torch",
+    "monai",
+    "pandas",
+    "numpy",
+    "nibabel",
+    "torchinfo",
+    "tqdm",
+    "pyyaml",
+    "python-dotenv",
+    "matplotlib",
+    "einops",
+    "scipy",
+    "wandb",
+    "scikit-learn",
+    "lpips"
+]

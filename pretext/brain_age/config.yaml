@@ -1,0 +1,52 @@
+# Brain age pretext task (voxel-wise brain age), SwinUNETR.
+task: brain_age
+modality: t1w            # t1w = T1w only (1 channel)  |  t1w_flair = T1w + FLAIR (2 channels)
+                         # The block below with this name is added on top of the shared settings.
+
+# ---------- the same for both modalities ----------
+run:
+  max_epochs: 1000
+
+model:
+  name: swinunetr         # swinunetr / unet / unetr (U-Net and UNETR baselines: config_unet.yaml, config_unetr.yaml)
+  out_channels: 1
+  use_checkpoint: true
+
+optimizer:
+  lr: 1e-3
+  weight_decay: 1e-4
+
+scheduler:
+  step_size: 150
+  gamma: 0.6
+
+# ---------- T1w only ----------
+t1w:
+  run:
+    directory_name: "swinunetr_brain_age"   # run folder: checkpoints + test results
+  wandb:
+    enabled: true
+    project: "swinunetr_brain_age"
+    run_name: "x"
+    mode: "online"
+  model:
+    in_channels: 1
+  data:
+    full_data: "/path/to/perfectdataset/matched_files.csv"
+    test_csv: "/path/to/perfectdataset/test.csv"            # load_data writes it if missing; test() reads file names from it
+
+# ---------- T1w + FLAIR ----------
+t1w_flair:
+  run:
+    directory_name: "swinunetr_brain_ageFT1"
+  wandb:
+    enabled: true
+    project: "swinunetr_brain_ageFT1"
+    run_name: "x"
+    mode: "offline"
+  model:
+    in_channels: 2
+    img_size: [128, 128, 128]   # not used by main.py
+  data:
+    full_data: "/path/to/CNS_SKULLSTRIPPEDFT/matched_files_CNS.csv"
+                                                                      # (test_set.csv is written to the run folder)

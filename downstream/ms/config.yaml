@@ -1,0 +1,20 @@
+# MS lesion segmentation, T1w + FLAIR.  Only what changes between runs;
+# everything else is fixed in main.py.
+task: ms
+run_name: "MSLesionsegmentationmultitask_58_all"     # run folder (checkpoints, results) and W&B project
+data_csv: "/path/to/MSLesSeg Dataset/train/MSLesSeg_matched.csv"
+train_samples: 58          # training-set size (paper: 11 to 58)
+pretrained_ckpt: "/path/to/pretraining/swinunetr_multitask_jointTFfinal/checkpoint/best_model.pth"   # null = from scratch
+# ---- which layers are trained ----
+training_strategy: all     # all = whole network (as in the paper)
+                           # decoder_head = freeze encoder, train decoder + output head
+                           # head = train the output head only
+strategy_schedule: []      # optional: change strategy / lr at given epochs, e.g.
+                           # [{epoch: 1, strategy: head, lr: 1e-3}, {epoch: 50, strategy: all}]
+                           # empty = use training_strategy for the whole run
+
+# ---- layers reinitialized at warm start (not loaded from pretrained_ckpt) ----
+# A checkpoint weight is skipped when its name contains one of these strings.
+reinit_layers: ["decoder1", "decoder2", "decoder3", "decoder4", "decoder5", "out"]   # decoder + output head (as in the paper)
+
+wandb: true

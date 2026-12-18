@@ -1,0 +1,63 @@
+# Multitask pretext task (inpainting + voxel brain age), two-head SwinUNETR.
+task: multitask
+modality: t1w            # t1w = T1w only (1 channel)  |  t1w_flair = T1w + FLAIR (2 channels)
+                         # The block below with this name is added on top of the shared settings.
+
+# ---------- the same for both modalities ----------
+run:
+  max_epochs: 1000
+
+model:
+  out_channels_age: 1     # voxel-wise age head
+  use_checkpoint: true
+  spatial_dims: 3
+
+optimizer:
+  lr: 1e-3
+  weight_decay: 1e-4
+
+scheduler:
+  step_size: 150
+  gamma: 0.8
+
+training:
+  lambda_inpaint: 100
+  lambda_age: 1.0
+  steps_per_epoch: null   # null = min(len(inpaint), len(age))
+  start_epoch: 1
+
+# ---------- T1w only ----------
+t1w:
+  run:
+    directory_name: "swinunetr_multitask_jointfinal"
+    torch_home: null      # optional: where the AlexNet (perceptual loss) weights are cached
+  wandb:
+    enabled: true
+    project: "swinunetr_multitask_jointfinal"
+    run_name: "multitask_run_1"
+    mode: "offline"
+  model:
+    in_channels: 1
+    out_channels_recon: 1 # reconstruction / inpainting head
+  data:
+    full_data: "/path/to/perfectdataset/matched_files1.csv"
+  test:
+    weights: last         # last = last-epoch weights (used for the reported results)
+                          # best = best_model.pth
+
+# ---------- T1w + FLAIR ----------
+t1w_flair:
+  run:
+    directory_name: "swinunetr_multitask_jointTFfinal"
+    torch_home: "/path/to/checkpoints"   # TORCH_HOME (AlexNet weights cache)
+  wandb:
+    enabled: true
+    project: "swinunetr_multitask_jointTFfinal"
+    run_name: "multitask_run_1"
+    mode: "offline"
+  model:
+    in_channels: 2
+    out_channels_recon: 2
+  data:
+    full_data: "/path/to/CNS_SKULLSTRIPPEDFT/matched_files_CNS.csv"
+  # test: test() loads best_model.pt

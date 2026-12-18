@@ -1,0 +1,18 @@
+# Stroke lesion segmentation (ATLAS v2.0 chronic), T1w.  Only what changes
+# between runs; everything else is fixed in main.py.
+task: stroke
+run_name: "strokemultitask_300_5"                    # run folder (checkpoints, results) and W&B project
+data_csv: "/path/to/ATLAS3_Training_Raw_chronic/matched_filesseg.csv"
+train_samples: 300         # training-set size (paper: 10 to 400)
+pretrained_ckpt: "/path/to/pretraining/swinunetr_multitask_jointfinal/best_model.pth"   # null = from scratch
+# ---- which layers are trained ----
+training_strategy: all     # all = whole network (as in the paper)
+                           # decoder_head = freeze encoder, train decoder + output head
+                           # head = train the output head only
+
+# ---- layers reinitialized at warm start (not loaded from pretrained_ckpt) ----
+# A checkpoint weight is skipped when its name contains one of these strings.
+reinit_layers: ["out.conv.conv"]   # output layer only
+# reinit_layers: ["decoder1", "decoder2", "decoder3", "decoder4", "decoder5", "out"]   # reset the whole decoder + output head
+
+wandb: true

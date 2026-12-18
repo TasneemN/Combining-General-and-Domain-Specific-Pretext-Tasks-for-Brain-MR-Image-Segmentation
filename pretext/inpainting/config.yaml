@@ -1,0 +1,57 @@
+# Inpainting pretext task, SwinUNETR.
+task: inpainting
+modality: t1w            # t1w = T1w only (1 channel)  |  t1w_flair = T1w + FLAIR (2 channels)
+                         # The block below with this name is added on top of the shared settings.
+
+# ---------- the same for both modalities ----------
+run:
+  max_epochs: 1000
+
+model:
+  use_checkpoint: true
+
+optimizer:
+  lr: 1e-3
+  weight_decay: 1e-4
+
+scheduler:
+  step_size: 70
+  gamma: 0.8
+
+# ---------- T1w only ----------
+t1w:
+  run:
+    directory_name: "inpainting_modelISBI70_3"   # checkpoints, train_set.csv, test results
+    output_dir: "/path/to/perfectdataset/"       # load_data saves test_set.csv / val_set.csv + plots here
+    torch_home: null      # optional: where the AlexNet (perceptual loss) weights are cached
+  wandb:
+    enabled: true
+    project: "swinunetrinpaintingISBI70_3"
+    run_name: "x"
+    mode: "online"
+  model:
+    in_channels: 1
+    out_channels: 1
+  data:
+    full_data: "/path/to/perfectdataset/matched_files.csv"
+    test_csv: "/path/to/perfectdataset/test.csv"            # test file list (same rows as output_dir/test_set.csv)
+  # no start_epoch: training resumes with load_last_model()
+
+# ---------- T1w + FLAIR ----------
+t1w_flair:
+  run:
+    directory_name: "inpainting_modelISBI70_3TF2"
+    output_dir: "inpainting_modelISBI70_3TF2"
+    torch_home: "/path/to/checkpoints"   # TORCH_HOME (AlexNet weights cache)
+  wandb:
+    enabled: true
+    project: "inpainting_modelISBI70_3TF2"
+    run_name: "inpainting_modelISBI70_3TF2"
+    mode: "offline"
+  model:
+    in_channels: 2
+    out_channels: 2
+  data:
+    full_data: "/path/to/CNS_SKULLSTRIPPEDFT/matched_files_CNS.csv"
+  training:
+    start_epoch: 1        # train() also resumes from last_model.pt

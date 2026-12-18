@@ -1,0 +1,50 @@
+# Brain age pretext task, UNETR baseline (Table 1).
+task: brain_age
+modality: t1w            # t1w = T1w only (1 channel)  |  t1w_flair = T1w + FLAIR (2 channels)
+                         # The block below with this name is added on top of the shared settings.
+
+# ---------- the same for both modalities ----------
+run:
+  max_epochs: 1000
+
+model:
+  name: unetr
+  out_channels: 1
+  use_checkpoint: true
+
+optimizer:
+  lr: 1e-3
+  weight_decay: 1e-4
+
+scheduler:
+  step_size: 70
+  gamma: 0.6
+
+# ---------- T1w only ----------
+t1w:
+  run:
+    directory_name: "unetr_brain_ageISBI"   # run folder: checkpoints + test results
+  wandb:
+    enabled: true
+    project: "unetr_brain_ageISBI"
+    run_name: "x"
+    mode: "online"
+  model:
+    in_channels: 1
+  data:
+    full_data: "/path/to/perfectdataset/matched_files.csv"
+    test_csv: "/path/to/perfectdataset/test.csv"
+
+# ---------- T1w + FLAIR ----------
+t1w_flair:
+  run:
+    directory_name: "unetr_brain_ageISBIFT"
+  wandb:
+    enabled: true
+    project: "unetr_brain_ageISBIFT"
+    run_name: "x"
+    mode: "online"
+  model:
+    in_channels: 2
+  data:
+    full_data: "/path/to/CNS_SKULLSTRIPPEDFT/matched_files_CNS.csv"
