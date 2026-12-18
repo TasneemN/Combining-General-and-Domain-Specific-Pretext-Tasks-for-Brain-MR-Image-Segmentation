@@ -82,7 +82,7 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/). `uv.lock`
 
 ```bash
 git clone https://github.com/TasneemN/Combining-General-and-Domain-Specific-Pretext-Tasks-for-Brain-MR-Image-Segmentation.git
-cd Investigating-Self-Supervised-Representation-Transfer-for-Fazekas-Score-Prediction
+cd Combining-General-and-Domain-Specific-Pretext-Tasks-for-Brain-MR-Image-Segmentation
 uv sync --locked        # creates .venv from uv.lock
 ```
 
